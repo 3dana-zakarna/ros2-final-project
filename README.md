@@ -1,76 +1,36 @@
-# ros2-final-project
-ROS 2 Final Project – Robot Design and Development
-# TalkBot – AI-Powered Mobile Robot
+# Smart Talking Mobile Robot with Obstacle Avoidance
 
-## 1. Project Information
+**Course:** ROS 2 – Final Project | **Instructor:** Dr. Qais
 
-- **Course:** ROS 2
-- **Project Title:** TalkBot – AI-Powered Obstacle Detection Robot
-- **Instructor:** Qais
-
-### Team Members
-- Dana Zakarneh – 202411434
-- Sarah Saaydeh – 202411043
+## Team: Robotics Engineers
+- Sara Saayda – 202411043
+- Dana Zakarna – 202411434
 - Hala Qasrawi – 202410833
 
-## 2. Project Description
+## Description
+A two-wheeled mobile robot that moves around a room, detects obstacles with an
+ultrasonic sensor, avoids them, and speaks pre-programmed messages through a
+speaker. Built with ROS 2 and Python.
 
-TalkBot is an AI-powered, two-wheeled mobile robot developed using ROS 2.
+## Features
+- Two-wheel differential drive
+- Obstacle detection and avoidance
+- Voice messages through a speaker
 
-The robot is designed to move autonomously, detect obstacles in its surroundings, and avoid collisions.
+## Hardware
+Raspberry Pi 4, HC-SR04 ultrasonic sensor, 2 DC motors with wheels,
+motor driver, speaker, battery, caster wheel.
 
-It also integrates an AI Chatbot API to generate intelligent spoken messages. Using Text-to-Speech (TTS), the robot converts AI-generated text into speech and plays it through a speaker.
+## Software
+- ultrasonic_node: simulated distance sensor
+- control_node: decides to drive or turn
+- motor_node: moves the robot in RViz2
+- speaker_node: says the messages
+- Gazebo world with one launch file
 
-The robot can speak and provide information, but it cannot listen to people or receive voice commands. Communication is one-way, from the robot to people.
-
-## 3. Main Features
-
-- Two-wheel differential drive movement.
-- Obstacle detection using distance sensors.
-- Autonomous obstacle avoidance.
-- AI-generated spoken messages.
-- Text-to-Speech (TTS).
-- Audio output through a speaker.
-- ROS 2-based control and communication.
-
-## 4. Hardware Components
-
-- Raspberry Pi.
-- Two DC motors.
-- Motor driver.
-- Robot wheels and chassis.
-- Ultrasonic distance sensor.
-- Speaker.
-- Battery.
-- Caster Wheel.
-
-## 5. Software and Technologies
-
-- ROS 2
-- Python
-- URDF / Xacro
-- RViz2
-- Gazebo
-- AI Chatbot API
-- Text-to-Speech (TTS)
-- Git and GitHub
-
-## 6. Project Architecture
-
-The robot consists of several main software components:
-
-- **Sensor Node:** Reads obstacle distance measurements.
-- **Control Node:** Processes sensor data and controls robot movement.
-- **Motor Node:** Sends movement commands to the motors.
-- **AI Node:** Connects to the AI Chatbot API and generates spoken messages.
-- **TTS Component:** Converts generated text into speech.
-
-## 7. Project Goals
-
-To develop a functional mobile robot that combines autonomous obstacle detection and avoidance with AI-powered spoken communication using ROS 2.
-
-## 8. Project Status
-
-Currently in the initial planning and design phase.
-
-
+## Run
+    cd ~/ros2_ws
+    colcon build --packages-select talking_robot
+    source install/setup.bash
+    ros2 launch talking_robot robot.launch.py
+    ros2 launch talking_robot gazebo.launch.py
